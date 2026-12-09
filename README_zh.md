@@ -14,7 +14,7 @@
 
 ### Huggingface RWKV World模型转换
 
-使用脚本 `scripts/convert_batch_rwkv5_world_model_to_hf.sh`，将来自 huggingface `BlinkDL/rwkv-5-world` 项目的 PyTorch 格式模型转换为 Huggingface 格式。在这里，我们以 3B 为例。
+使用脚本 [`scripts/convert_rwkv5_world_model_to_hf.sh`](scripts/convert_rwkv5_world_model_to_hf.sh)，将来自 huggingface `BlinkDL/rwkv-5-world` 项目的 PyTorch 格式模型转换为 Huggingface 格式。在这里，我们以 3B 为例。
 
 ```shell
 #!/bin/bash
@@ -24,13 +24,13 @@ cd scripts
 python convert_rwkv5_checkpoint_to_hf.py --repo_id BlinkDL/rwkv-5-world \
  --checkpoint_file RWKV-5-World-3B-v2-20231118-ctx16k.pth \
  --output_dir ../../rwkv5-v2-world-3b-model/ \
- --tokenizer_file ../rwkv5_model \
+ --tokenizer_file ../rwkv5_world_tokenizer \
  --size 3B \
  --is_world_tokenizer True
 
-cp ../rwkv5_model/vocab.txt ../../rwkv5-v2-world-3b-model/
-cp ../rwkv5_model/tokenization_rwkv5.py ../../rwkv5-v2-world-3b-model/
-cp ../rwkv5_model/tokenizer_config.json ../../rwkv5-v2-world-3b-model/
+cp ../rwkv5_world_tokenizer/vocab.txt ../../rwkv5-v2-world-3b-model/
+cp ../rwkv5_world_tokenizer/tokenization_rwkv5.py ../../rwkv5-v2-world-3b-model/
+cp ../rwkv5_world_tokenizer/tokenizer_config.json ../../rwkv5-v2-world-3b-model/
 cp ../rwkv5_model/configuration_rwkv5.py ../../rwkv5-v2-world-3b-model/
 cp ../rwkv5_model/modeling_rwkv5.py ../../rwkv5-v2-world-3b-model/
 cp ../rwkv5_model/generation_config.json ../../rwkv5-v2-world-3b-model/
